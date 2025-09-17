@@ -15,6 +15,8 @@ export const loadPosts = createAsyncThunk(
 
 )
 
+
+
 export const postsSlice = createSlice({
     name: "posts",
     initialState: {

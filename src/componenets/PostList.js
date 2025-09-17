@@ -1,10 +1,9 @@
 import React from "react";
+import PostCard from "./PostCard";
 
 export default function PostList({ posts }) {
-    if (posts) {
-        return (
-            
-        )
+    if (!posts || posts.length === 0) {
+        return <p> aucun post pour le moment</p>
     }
-    
+    return posts.map((p) => <PostCard key={p.id} post={p} />);
 }

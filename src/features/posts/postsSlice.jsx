@@ -1,5 +1,22 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 
+function getImageUrlFromRedditData(data) {
+    // 1) si thumbnail est une vraie URL -> on la prend
+    if (typeof data.thumbnail === "string" && data.thumbnail.startsWith("http")) {
+        return data.thumbnail;
+    }
+
+    // 2) sinon, on tente l'image "preview" (meilleure qualité)
+    const url = data?.preview?.images?.[0]?.source?.url;
+    if (typeof url === "string") {
+        // Reddit encode souvent "&" en "&amp;", on corrige
+        return url.replace(/&amp;/g, "&");
+    }
+
+    // 3) pas d’image disponible
+    return null;
+}
+
 function transformPost(json) {
     const children = json?.data?.children ?? [];
     const posts = children.map((child) => {
@@ -11,6 +28,7 @@ function transformPost(json) {
             content: data.selftext ?? "",
             score: data.score ?? 0,
             permalink: data.permalink ?? "#",
+            imageUrl: getImageUrlFromRedditData(data),
         };
     })
     return posts.filter(p => p.id && p.title);

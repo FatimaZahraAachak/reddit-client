@@ -1,5 +1,22 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-const token = 'eyJhbGciOiJSUzI1NiIsImtpZCI6IlNIQTI1NjpzS3dsMnlsV0VtMjVmcXhwTU40cWY4MXE2OWFFdWFyMnpLMUdhVGxjdWNZIiwidHlwIjoiSldUIn0.eyJzdWIiOiJsb2lkIiwiZXhwIjoxNzU4MDE1OTEyLjMxMzk2MSwiaWF0IjoxNzU3OTI5NTEyLjMxMzk2LCJqdGkiOiJUMGdFWkgxQkd6bVlNdlR0TUUwMmthV1ZzOVE2YUEiLCJjaWQiOiJjdW8zVGZYX01rZDlEMmE2UU9kRkRnIiwibGlkIjoidDJfMXh1N290cGVsMCIsImxjYSI6MTc1NzkyOTUxMjMwMCwic2NwIjoiZUp5S1Z0SlNpZ1VFQUFEX193TnpBU2MiLCJmbG8iOjZ9.e6eEw8oPVhdBPQUMHzu2buy9E3IhWSij2wlcziiIO1sNQ57QtYlVO4pXM8kJ7mh9li0X-OhoQ0CcJzBe33VFAo4GeTLzF1nme99Hn7F1XZS5EBkL8HoIxFMC0I-AvW1qFaxBipnKyKMlgmSCAj8NoBKOXlboLZP7aNAkHH4msIGrz43FbKj_mjEIojwIkeOKEzCad5-k7vTTRBKoEAHTWtRJLvE5_0ABdS0hNzTKxhJGc-DhYTAF2kN8RLU9A8cI-U_NYKNqqmBrLbpeBmwVR_Temij3r77M1necyMvxAf9OAzxj6bQaAFZIAjsQsKvTTfmxEqYzr8pKH4RqJcDwGg';
+
+function transformPost(json) {
+    const children = json?.data?.children ?? [];
+    const posts = children.map((child) => {
+        data = child.data;
+        return {
+            id: data.id,
+            title: data.title,
+            author: data.author,
+            content: data.selftext ?? "",
+            score: data.score ?? 0,
+            permalink: data.permalink ?? "#",
+        };
+    })
+    return posts.filter(p => p.id && p.title);
+}
+
+const token = "eyJhbGciOiJSUzI1NiIsImtpZCI6IlNIQTI1NjpzS3dsMnlsV0VtMjVmcXhwTU40cWY4MXE2OWFFdWFyMnpLMUdhVGxjdWNZIiwidHlwIjoiSldUIn0.eyJzdWIiOiJsb2lkIiwiZXhwIjoxNzU4MjI0MDkwLjMwNDY1NCwiaWF0IjoxNzU4MTM3NjkwLjMwNDY1NCwianRpIjoiR2NJRkFaWHI2clBNNU9VZzRYTXZiZ1kwekluSkh3IiwiY2lkIjoiY3VvM1RmWF9Na2Q5RDJhNlFPZEZEZyIsImxpZCI6InQyXzF5MDVsN28xenAiLCJsY2EiOjE3NTgxMzc2OTAyOTEsInNjcCI6ImVKeUtWdEpTaWdVRUFBRF9fd056QVNjIiwiZmxvIjo2fQ.drczesv7FpcCQ-YYDRMf9ExgoC523AvbXa4yZnmiDqbMRJCUCpzcLRbBvlPExo3GobRPKbY-qRO8nenK_CYjvlwLbHqFl21SCQInJVc_HMr99VbHh1fMuAV7keTlgAwpvpcIT9et1YXBAQ3cRI-I_d_9RSZd30Rh955I0S4vQCG4PAMfUBpLUimqFoKqMmVrG6w1MeNgAxQHZ36fNE_kbznggDDncWR9-gzCD5otltcP73dHx2hBU6W9DSzG6CzXX7Mh0Mvo5VYFb6t0rB8LpJXvZORqCrNq5aiXeKLuN4tQPYUDKs3EbPRW584XSGZVdOEPxTZH0D3waoqeeMkpPw";
 export const loadPosts = createAsyncThunk(
     'posts/loadPosts',
     async () => {
@@ -9,11 +26,15 @@ export const loadPosts = createAsyncThunk(
                 "User-Agent": "reddit-client-tuto/1.0"
             }
         });
+        if (!response.ok) {
+            throw new Error("Erreur API Reddit");
+        }
         const json = await response.json();
-        return json;
+        return transformPost(json);
     }
 
 )
+
 
 
 

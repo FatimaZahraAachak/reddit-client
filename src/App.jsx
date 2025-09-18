@@ -1,6 +1,6 @@
 import React from 'react'
 import './App.css'
-import Post from './features/Posts/Posts'
+import Post from './features/posts/Post'
 
 function App() {
   

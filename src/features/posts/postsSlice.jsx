@@ -3,7 +3,7 @@ import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 function transformPost(json) {
     const children = json?.data?.children ?? [];
     const posts = children.map((child) => {
-        data = child.data;
+        const data = child.data;
         return {
             id: data.id,
             title: data.title,

@@ -1,18 +1,18 @@
 import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import PostList from "../../componenets/PostList";
+import PostList from "../../components/PostList";
 
 import {
     loadPosts,
     selectPost,
-    selectLoading,
+    selectLoadingPosts,
     selectfailedToLoad
 } from "./postsSlice";
 
 export default function Post() {
     const dispatch = useDispatch();
     const posts = useSelector(selectPost);
-    const isLoading = useSelector(selectLoading);
+    const isLoading = useSelector(selectLoadingPosts);
     const failed = useSelector(selectfailedToLoad);
 
     useEffect(() => {
@@ -29,6 +29,7 @@ export default function Post() {
             </div>
         );
     }
+    console.log('posts from redux:', posts);
     return <PostList posts={posts} />;
 
 

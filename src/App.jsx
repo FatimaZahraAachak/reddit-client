@@ -6,7 +6,7 @@ function App() {
   
 
   return (
-    <main style={{maxWidth:720,margin:"40px auto",padding:"0 16px"}}>
+    <main className="container">
       <h1> Best posts </h1>
       <Post/>
     </main>

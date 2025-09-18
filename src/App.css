@@ -19,9 +19,10 @@ body {
     color: var(--text);
 }
 
-main {
+.container {
     max-width: 900px;
     margin: 40px auto;
+    /* centre le conteneur global */
     padding: 0 16px;
 }
 
@@ -29,10 +30,16 @@ h1 {
     font-size: 28px;
     margin: 8px 0 24px;
 }
+
 .post-list {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 16px;
+    display: flex;
+    flex-direction: column;
+    /* une carte sous l’autre */
+    align-items: center;
+    /* centre horizontalement les enfants */
+    gap: 20px;
+    padding: 0;
+    margin: 0;
 }
 
 @media (min-width: 720px) {
@@ -40,11 +47,16 @@ h1 {
         grid-template-columns: 1fr 1fr;
     }
 }
+
 .post-card {
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     overflow: hidden;
+    width: 100%;
+    max-width: 600px;
+    /* ✅ largeur max, ça garde les posts au milieu */
+    margin: 0 auto;
 }
 
 .post-card__media {

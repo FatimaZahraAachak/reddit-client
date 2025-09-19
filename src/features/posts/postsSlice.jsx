@@ -23,10 +23,10 @@ function transformPost(json) {
         const data = child.data;
         return {
             id: data.id,
-            title: data.title,
-            author: data.author,
+            title: String(data.title ?? ""),
+            author: String(data.author ?? ""),
             content: data.selftext ?? "",
-            score: data.score ?? 0,
+            score: Number(data.score ?? 0),
             permalink: data.permalink ?? "#",
             imageUrl: getImageUrlFromRedditData(data),
         };
@@ -53,13 +53,13 @@ export const loadPosts = createAsyncThunk(
 
 )
 export const selectFilteredPosts = (state) => {
-    const term = state.posts.searchTerm.trim().toLowerCase();
+    const term = String(state.posts.searchTerm).trim().toLowerCase();
     const all = state.posts.posts;
     if (!term) return all;
     return all.filter((p) => {
-        const title = String(p.title || "").toLowerCase;
-        const author = String(p.author || "").toLowerCase;
-        const content = String(p.author || "").toLowerCase;
+        const title = String(p?.title ?? "").toLowerCase;
+        const author = String(p?.author ?? "").toLowerCase;
+        const content = String(p?.author ?? "").toLowerCase;
         return (
             title.includes(term) ||
             author.includes(term) ||

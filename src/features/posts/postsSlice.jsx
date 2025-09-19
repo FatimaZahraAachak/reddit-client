@@ -34,7 +34,7 @@ function transformPost(json) {
     return posts.filter(p => p.id && p.title);
 }
 
-const token = "eyJhbGciOiJSUzI1NiIsImtpZCI6IlNIQTI1NjpzS3dsMnlsV0VtMjVmcXhwTU40cWY4MXE2OWFFdWFyMnpLMUdhVGxjdWNZIiwidHlwIjoiSldUIn0.eyJzdWIiOiJsb2lkIiwiZXhwIjoxNzU4MjI0MDkwLjMwNDY1NCwiaWF0IjoxNzU4MTM3NjkwLjMwNDY1NCwianRpIjoiR2NJRkFaWHI2clBNNU9VZzRYTXZiZ1kwekluSkh3IiwiY2lkIjoiY3VvM1RmWF9Na2Q5RDJhNlFPZEZEZyIsImxpZCI6InQyXzF5MDVsN28xenAiLCJsY2EiOjE3NTgxMzc2OTAyOTEsInNjcCI6ImVKeUtWdEpTaWdVRUFBRF9fd056QVNjIiwiZmxvIjo2fQ.drczesv7FpcCQ-YYDRMf9ExgoC523AvbXa4yZnmiDqbMRJCUCpzcLRbBvlPExo3GobRPKbY-qRO8nenK_CYjvlwLbHqFl21SCQInJVc_HMr99VbHh1fMuAV7keTlgAwpvpcIT9et1YXBAQ3cRI-I_d_9RSZd30Rh955I0S4vQCG4PAMfUBpLUimqFoKqMmVrG6w1MeNgAxQHZ36fNE_kbznggDDncWR9-gzCD5otltcP73dHx2hBU6W9DSzG6CzXX7Mh0Mvo5VYFb6t0rB8LpJXvZORqCrNq5aiXeKLuN4tQPYUDKs3EbPRW584XSGZVdOEPxTZH0D3waoqeeMkpPw";
+const token = "eyJhbGciOiJSUzI1NiIsImtpZCI6IlNIQTI1NjpzS3dsMnlsV0VtMjVmcXhwTU40cWY4MXE2OWFFdWFyMnpLMUdhVGxjdWNZIiwidHlwIjoiSldUIn0.eyJzdWIiOiJsb2lkIiwiZXhwIjoxNzU4MzU3MjQ4LjU4MDQ2MywiaWF0IjoxNzU4MjcwODQ4LjU4MDQ2MywianRpIjoiUXFQNGhxY1QwVVdsM18wSlI1cnVDeHdGNWh4OVhRIiwiY2lkIjoiY3VvM1RmWF9Na2Q5RDJhNlFPZEZEZyIsImxpZCI6InQyXzF5M3lncmpqbXUiLCJsY2EiOjE3NTgyNzA4NDg1NjUsInNjcCI6ImVKeUtWdEpTaWdVRUFBRF9fd056QVNjIiwiZmxvIjo2fQ.YDdtJ_Ow3LH2jO6TO39gvbVnmNM1QYmhWq7nX_E0uBohIlo2Lj8uUXR5PR4RLc9zqJorqZiQJu1W0hnxBsYsjHACuGVyrTHO-9-IoEkMenYU3GabDwIeU176cQaE-O3xVVSgs-R681zR8UE4-k8GB_bHgOX37DpSXOz2jJ8eX2ynpBstanh3inp5-ZO6qfRqduW83QpdEbompe0QaUt0TtLpyyrD1LZu66qrHgq43EYwGFqanknESPU8OzjWr9Ztzf0V-uYl8xSNZyxhs6yA-XIxXZVSsPEsyxj_-ydIzeKfH4ecXP_JYEKgNfS0Zvu-mov_VEkjjBM0hrUNXTheoA";
 export const loadPosts = createAsyncThunk(
     'posts/loadPosts',
     async () => {
@@ -52,6 +52,21 @@ export const loadPosts = createAsyncThunk(
     }
 
 )
+export const selectFilteredPosts = (state) => {
+    const term = state.posts.searchTerm.trim().toLowerCase();
+    const all = state.posts.posts;
+    if (!term) return all;
+    return all.filter((p) => {
+        const title = (p.title || "").toLowerCase;
+        const author = (p.author || "").toLowerCase;
+        const content = (p.author || "").toLowerCase;
+        return (
+            title.includes(term) ||
+            author.includes(term) ||
+            content.includes(term)
+        );
+    })
+}
 
 
 
@@ -64,7 +79,15 @@ export const postsSlice = createSlice({
         ],
         isLoadingPosts: false,
         failedToLoad: false,
+        searchTerm: "",
     },
+
+    reducers: {
+        setSearchTerm: (state, action) => {
+            state.searchTerm = action.payload;
+        }
+    },
+
     extraReducers: (builder) => {
         builder
             .addCase(loadPosts.pending, (state) => {
@@ -88,4 +111,6 @@ export const postsSlice = createSlice({
 export const selectPost = (state) => state.posts.posts;
 export const selectLoadingPosts = (state) => state.posts.isLoadingPosts;
 export const selectfailedToLoad = (state) => state.posts.failedToLoad;
+export const selectSearchTerm = (state) => state.posts.searchTerm;
+export const { setSearchTerm } = postsSlice.actions;
 export default postsSlice.reducer;

@@ -32,11 +32,11 @@ export default function Post() {
     }
     console.log('posts from redux:', posts);
     return (
-        <di>
+        <div>
             <SearchBox/>
             <PostList posts={posts} />;
 
-        </di>
+        </div>
     )
    
 

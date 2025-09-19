@@ -57,9 +57,9 @@ export const selectFilteredPosts = (state) => {
     const all = state.posts.posts;
     if (!term) return all;
     return all.filter((p) => {
-        const title = (p.title || "").toLowerCase;
-        const author = (p.author || "").toLowerCase;
-        const content = (p.author || "").toLowerCase;
+        const title = String(p.title || "").toLowerCase;
+        const author = String(p.author || "").toLowerCase;
+        const content = String(p.author || "").toLowerCase;
         return (
             title.includes(term) ||
             author.includes(term) ||

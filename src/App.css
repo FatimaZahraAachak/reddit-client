@@ -109,3 +109,37 @@ h1 {
     border-radius: 10px;
     padding: 8px 10px;
 }
+.search {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+    max-width: 650px;
+    /* même largeur que ta colonne de posts */
+    margin: 0 auto 16px;
+    /* centrée + espace sous le champ */
+}
+
+.search input {
+    flex: 1;
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+}
+
+.search button {
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid #30528c;
+    background: transparent;
+    color: var(--primary);
+    cursor: pointer;
+}
+
+.search button:hover {
+    background: #254070;
+    color: white;
+}

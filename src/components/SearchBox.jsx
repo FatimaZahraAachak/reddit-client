@@ -10,7 +10,7 @@ export default function SearchBox() {
     function onClear() {
         dispatch(setSearchTerm(""));
     }
-    retrun(
+    return (
         <div className="search">
             <input
                 type="search"

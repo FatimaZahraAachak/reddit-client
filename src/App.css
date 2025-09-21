@@ -85,6 +85,10 @@ h1 {
     padding: 14px 16px 16px;
 }
 
+.post-card__media:empty {
+    display: none;
+}
+
 .post-card__title {
     margin: 0 0 6px;
     font-size: 18px;
@@ -109,6 +113,7 @@ h1 {
     border-radius: 10px;
     padding: 8px 10px;
 }
+
 .search {
     display: flex;
     gap: 8px;

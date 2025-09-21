@@ -1,28 +1,28 @@
 import { useDispatch, useSelector } from "react-redux";
-import { selectSearchTerm, setSearchTerm } from "../features/posts/postsSlice";
+import { selectSearchTerm, setSearchTerm, searchPosts } from "../features/posts/postsSlice";
 export default function SearchBox() {
     const dispatch = useDispatch();
     const value = useSelector(selectSearchTerm);
 
-    function onChange(e) {
-        dispatch(setSearchTerm(e.target.value));
-    }
-    function onClear() {
-        dispatch(setSearchTerm(""));
+    function onSubmit(e) {
+        e.preventDefault();
+        const q = e.target.elements.search.value.trim();
+        if (!q) return;
+        dispatch(setSearchTerm(q));
+        dispatch(searchPosts(q));
     }
     return (
-        <div className="search">
+        <form className="search" onSubmit={onSubmit}>
             <input
                 type="search"
+                name="search"
                 placeholder="Rechercher un post..."
-                value={value}
-                onChange={onChange}
+                defaultValue={value}
                 aria-label="Rechercher les posts" />
-            {value && (
-                <button type="button" onClick={onClear}>
-                    Effacer
-                </button>)
-            }
-        </div>
+            <button type="submit">
+                Effacer
+            </button>
+
+        </form>
     );
 }

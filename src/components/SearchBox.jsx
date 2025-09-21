@@ -1,15 +1,20 @@
 import { useDispatch, useSelector } from "react-redux";
 import { selectSearchTerm, setSearchTerm, searchPosts } from "../features/posts/postsSlice";
+import { useState } from "react";
 export default function SearchBox() {
     const dispatch = useDispatch();
-    const value = useSelector(selectSearchTerm);
+    const [inputValue, setInputValue] = useState("");
+
+    function handleChange(e) {
+        setInputValue(e.target.value);
+
+    }
 
     function onSubmit(e) {
         e.preventDefault();
-        const q = e.target.elements.search.value.trim();
+        const q = inputValue.trim();
         if (!q) return;
         dispatch(setSearchTerm(q));
-        dispatch(searchPosts(q));
     }
     return (
         <form className="search" onSubmit={onSubmit}>
@@ -17,7 +22,8 @@ export default function SearchBox() {
                 type="search"
                 name="search"
                 placeholder="Rechercher un post..."
-                defaultValue={value}
+                value={inputValue}
+                onChange={handleChange}
                 aria-label="Rechercher les posts" />
             <button type="submit">
                 Effacer

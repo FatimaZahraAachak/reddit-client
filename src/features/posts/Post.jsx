@@ -11,6 +11,7 @@ import {
     searchPosts,
     selectLoadingSearchPosts,
     selectFailedSearchPosts,
+    selectSearchTerm
 } from "./postsSlice";
 
 export default function Post() {
@@ -20,10 +21,8 @@ export default function Post() {
     const posts = useSelector(selectFilteredPosts);
     const loadingSrch = useSelector(selectLoadingSearchPosts);
     const failedSrch = useSelector(selectFailedSearchPosts);
+    const searchTerm = useSelector(selectSearchTerm);
 
-    useEffect(() => {
-        dispatch(loadPosts());
-    }, [dispatch]);
     useEffect(() => {
         const q = String(searchTerm).trim();
         if (q.length === 0) {
@@ -31,7 +30,7 @@ export default function Post() {
         } else {
             dispatch(searchPosts(q));
         }
-    })
+    },[dispatch,searchTerm])
 
     if (isLoading) return <p>chargement...</p>
 

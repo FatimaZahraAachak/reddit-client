@@ -1,7 +1,6 @@
 import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import PostList from "../../components/PostList";
-import SearchBox from "../../components/SearchBox";
 
 import {
     loadPosts,
@@ -55,7 +54,7 @@ export default function Post() {
     console.log('posts from redux:', posts);
     return (
         <div>
-            <SearchBox />
+           
             <PostList posts={posts} />;
 
         </div>

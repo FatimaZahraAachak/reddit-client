@@ -103,11 +103,15 @@ export const postsSlice = createSlice({
         isLoadingSearchPosts: false,
         failedSearchPosts: false,
         searchTerm: "",
+        activeCategory: "all",
     },
 
     reducers: {
         setSearchTerm: (state, action) => {
             state.searchTerm = action.payload;
+        },
+        setActiveCategory: (state, action) => {
+            state.activeCategory = action.payload;
         }
     },
 
@@ -150,7 +154,8 @@ export const selectLoadingPosts = (state) => state.posts.isLoadingPosts;
 export const selectfailedToLoad = (state) => state.posts.failedToLoad;
 export const selectSearchTerm = (state) => state.posts.searchTerm;
 export const { setSearchTerm } = postsSlice.actions;
+export const { setActiveCategory } = postsSlice.actions;
 export const selectLoadingSearchPosts = (state) => state.posts.isLoadingSearchPosts;
 export const selectFailedSearchPosts = (state) => state.posts.failedSearchPosts;
-
+export const selectActiveCategory = (state) => state.posts.activeCategory;
 export default postsSlice.reducer;

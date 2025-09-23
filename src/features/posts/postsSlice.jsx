@@ -34,7 +34,7 @@ function transformPost(json) {
     return posts.filter(p => p.id && p.title);
 }
 
-const token = "eyJhbGciOiJSUzI1NiIsImtpZCI6IlNIQTI1NjpzS3dsMnlsV0VtMjVmcXhwTU40cWY4MXE2OWFFdWFyMnpLMUdhVGxjdWNZIiwidHlwIjoiSldUIn0.eyJzdWIiOiJsb2lkIiwiZXhwIjoxNzU4NTMxOTYwLjcyOTQxNywiaWF0IjoxNzU4NDQ1NTYwLjcyOTQxNywianRpIjoiNlh4bnhZSWEwUUZaMi1SY0dockxMZVRlUkRvX0x3IiwiY2lkIjoiY3VvM1RmWF9Na2Q5RDJhNlFPZEZEZyIsImxpZCI6InQyXzF5OHkwajdveWciLCJsY2EiOjE3NTg0NDU1NjA3MTEsInNjcCI6ImVKeUtWdEpTaWdVRUFBRF9fd056QVNjIiwiZmxvIjo2fQ.VBN9u1t3fwk3ca7JhVTXy-G-EbKYpzbmCwS4676vvwxurilI8PXt3tk5qSCvjdS4sDOXfIRbgnzu2C1DvFO9tHNBCY6HNZODOhRYNc_IEqpDYZTiQeyxPaV1o57crYyPcSXgya5xPcrKQE9dkKlwTWZ-BdVn1sah46jCY-tM30z2l_AApQMFwgNSTApytDrTKs85mOfu7woBRmN6lISgHSwEiK6GtTvgf2KHFDTiUTdk7n6ynADfVTsMGNqAlaY1_lRcyqKF-vu7nx4hKXKU13ysbcqVXtiGIZ-CKbSyoat6S7glPC2d1stCEUz6rYkNcWdSVsEk0gRQKfypgy__Tw";
+const token = "eyJhbGciOiJSUzI1NiIsImtpZCI6IlNIQTI1NjpzS3dsMnlsV0VtMjVmcXhwTU40cWY4MXE2OWFFdWFyMnpLMUdhVGxjdWNZIiwidHlwIjoiSldUIn0.eyJzdWIiOiJsb2lkIiwiZXhwIjoxNzU4NjM1MDA3LjUxOTYzMiwiaWF0IjoxNzU4NTQ4NjA3LjUxOTYzMiwianRpIjoiYTFpWlFpb01JYmtQbzhVSXdaWnc4S3NoT0JHN09nIiwiY2lkIjoiY3VvM1RmWF9Na2Q5RDJhNlFPZEZEZyIsImxpZCI6InQyXzF5YnZ2eTUxeHgiLCJsY2EiOjE3NTg1NDg2MDc1MDUsInNjcCI6ImVKeUtWdEpTaWdVRUFBRF9fd056QVNjIiwiZmxvIjo2fQ.BlMShBn_NPJTu1V3FgSzgxiCbyoSUFKlwJsdZlULJLmXqLFaX_hDV0PFVmYnY48YD0oeGfLOqq7LEUIo2Jm2UxnLOHuN3gI5KPx7RsZgbwzoL28hbCn8DbXjycHZBzMIYYpMOxKGRvRaG3t9BRJtNNZhDekIct4uLoQaaJPHpS-tXfSEuUd2mg1nLTM1a8-_wHx_9SODcNyEH6ot5Z954M2rJLaJyxGXfpxI2yjOenM-8jmzPZTD-oevxIWDyC5p1zLGna9fDHRPja7NrAc15A12UjGgkdSRWk5mwXiJhafRg_t0PJIR7ES02_SqFLT4ksHxMTD4wS5QCLqSviJatA";
 export const loadPosts = createAsyncThunk(
     'posts/loadPosts',
     async () => {
@@ -55,9 +55,9 @@ export const loadPosts = createAsyncThunk(
 
 export const searchPosts = createAsyncThunk(
     'posts/searchPosts',
-    async (searchTerm) => {
+    async ({ searchTerm, category }) => {
         const q = encodeURIComponent(searchTerm.trim());
-        const response = await fetch(`https://oauth.reddit.com/search?q=${q}&limit=25&type=link`, {
+        const response = await fetch(`https://oauth.reddit.com/search?q=${q}`, {
             headers: {
                 "Authorization": `bearer ${token}`,
                 "User-Agent": "reddit-client-tuto/1.0"
@@ -72,26 +72,6 @@ export const searchPosts = createAsyncThunk(
     }
 )
 
-
-export const selectFilteredPosts = (state) => {
-    const term = String(state.posts.searchTerm).trim().toLowerCase();
-    const all = state.posts.posts;
-    if (!term) return all;
-    return all.filter((p) => {
-        const title = String(p?.title ?? "").toLowerCase();
-        const author = String(p?.author ?? "").toLowerCase();
-        const content = String(p?.content ?? "").toLowerCase();
-        return (
-            title.includes(term) ||
-            author.includes(term) ||
-            content.includes(term)
-        );
-    })
-}
-
-
-
-
 export const postsSlice = createSlice({
     name: "posts",
     initialState: {
@@ -102,18 +82,8 @@ export const postsSlice = createSlice({
         failedToLoad: false,
         isLoadingSearchPosts: false,
         failedSearchPosts: false,
-        searchTerm: "",
-        activeCategory: "all",
     },
 
-    reducers: {
-        setSearchTerm: (state, action) => {
-            state.searchTerm = action.payload;
-        },
-        setActiveCategory: (state, action) => {
-            state.activeCategory = action.payload;
-        }
-    },
 
     extraReducers: (builder) => {
         builder
@@ -152,10 +122,7 @@ export const postsSlice = createSlice({
 
 export const selectLoadingPosts = (state) => state.posts.isLoadingPosts;
 export const selectfailedToLoad = (state) => state.posts.failedToLoad;
-export const selectSearchTerm = (state) => state.posts.searchTerm;
-export const { setSearchTerm } = postsSlice.actions;
-export const { setActiveCategory } = postsSlice.actions;
+export const selectPosts = (state) => state.posts.posts;
 export const selectLoadingSearchPosts = (state) => state.posts.isLoadingSearchPosts;
 export const selectFailedSearchPosts = (state) => state.posts.failedSearchPosts;
-export const selectActiveCategory = (state) => state.posts.activeCategory;
 export default postsSlice.reducer;

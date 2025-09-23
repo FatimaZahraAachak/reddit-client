@@ -1,6 +1,6 @@
-import { useDispatch, useSelector } from "react-redux";
-import { setSearchTerm, setActiveCategory } from "../features/posts/postsSlice";
+import { useDispatch} from "react-redux";
 import { useState } from "react";
+import { searchPosts } from "../features/posts/postsSlice";
 
 const CATEGORIES = ["all", "news", "funny", "pics", "technology"];
 
@@ -13,15 +13,14 @@ export default function SearchBox() {
         setInputValue(e.target.value);
     }
     function handleCategoryChange(e) {
-        setActiveCategory(e.target.value);
+        setCategory(e.target.value);
     }
 
     function onSubmit(e) {
         e.preventDefault();
         const q = inputValue.trim();
         if (!q) return;
-        dispatch(setSearchTerm(q));
-        dispatch(setActiveCategory(category));
+        dispatch(searchPosts({ searchTerm: inputValue, category }))
     }
     return (
         <form className="search" onSubmit={onSubmit}>

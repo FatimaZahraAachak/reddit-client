@@ -6,30 +6,22 @@ import {
     loadPosts,
     selectLoadingPosts,
     selectfailedToLoad,
-    selectFilteredPosts,
-    searchPosts,
+    selectPosts,
     selectLoadingSearchPosts,
     selectFailedSearchPosts,
-    selectSearchTerm
 } from "./postsSlice";
 
 export default function Post() {
     const dispatch = useDispatch();
     const isLoading = useSelector(selectLoadingPosts);
     const failed = useSelector(selectfailedToLoad);
-    const posts = useSelector(selectFilteredPosts);
+    const posts = useSelector(selectPosts);
     const loadingSrch = useSelector(selectLoadingSearchPosts);
     const failedSrch = useSelector(selectFailedSearchPosts);
-    const searchTerm = useSelector(selectSearchTerm);
 
     useEffect(() => {
-        const q = String(searchTerm).trim();
-        if (q.length === 0) {
-            dispatch(loadPosts());
-        } else {
-            dispatch(searchPosts(q));
-        }
-    },[dispatch,searchTerm])
+        dispatch(loadPosts());
+    }, [dispatch])
 
     if (isLoading) return <p>chargement...</p>
 
@@ -46,16 +38,14 @@ export default function Post() {
         return (
             <div style={{ background: "#fee", padding: 12, borderRadius: 8 }}>
                 <p>❌ Impossible de charger la recherche.</p>
-                {/* tu peux réessayer avec la dernière recherche */}
-                <button onClick={() => dispatch(searchPosts(searchTerm))}>Réessayer</button>
             </div>
         );
     }
     console.log('posts from redux:', posts);
     return (
         <div>
-           
-            <PostList posts={posts} />;
+
+            <PostList posts={posts} />
 
         </div>
     )

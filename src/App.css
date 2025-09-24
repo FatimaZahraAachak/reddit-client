@@ -1,76 +1,86 @@
 :root {
-    --bg: #0b1020;
-    --card: #131a2a;
-    --text: #e9eef8;
-    --muted: #9fb0d3;
-    --primary: #6ea8fe;
-    --border: #20304d;
+    /* PALETTE CLAIRE */
+    --bg: #f7f8fa;
+    /* fond de page */
+    --surface: #ffffff;
+    /* cartes, header */
+    --text: #1d232a;
+    /* texte principal */
+    --muted: #6b7280;
+    /* texte secondaire */
+    --primary: #3b5bfd;
+    /* action, liens */
+    --border: #e5e7eb;
+    /* traits discrets */
     --radius: 14px;
+    /* arrondis homogènes */
+    --shadow: 0 8px 22px rgba(16, 24, 40, .06), 0 2px 6px rgba(16, 24, 40, .06);
 }
 
 * {
     box-sizing: border-box;
 }
 
+#root {
+    width: 100%;
+    height: 100vh;
+}
+
 body {
     margin: 0;
-    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
-    background: var(--bg);
-    color: var(--text);
-    display: flex;
-    /* ✅ active Flexbox */
-    flex-direction: column;
-    /* on empile verticalement (h1 + posts + …) */
-    align-items: center;
+    font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    width: 100%;
 }
 
 .container {
-    max-width: 900px;
-    margin: 40px auto;
-    /* centre le conteneur global */
+    max-width: 980px;
+    margin: 24px auto;
     padding: 0 16px;
 }
 
 h1 {
-    font-size: 28px;
-    margin: 8px 0 24px;
+    font-size: 26px;
+    margin: 16px 0 8px;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
 }
 
 .post-list {
     display: flex;
     flex-direction: column;
-    /* une carte sous l’autre */
-    align-items: center;
-    /* centre horizontalement les enfants */
-    gap: 20px;
-    max-width: 650px;
-    /* ✅ largeur max pour la colonne */
-    margin: 0 auto;
-    /* ✅ centre la colonne dans le body */
+    gap: 18px;
     width: 100%;
+    max-width: 720px;
+    margin: 20px auto;
 }
 
-@media (min-width: 720px) {
-    .post-list {
-        grid-template-columns: 1fr 1fr;
-    }
-}
+
 
 .post-card {
-    background: var(--card);
+    background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
+    box-shadow: var(--shadow);
     overflow: hidden;
     width: 100%;
-    max-width: 600px;
-    /* ✅ largeur max, ça garde les posts au milieu */
+    max-width: 640px;
     margin: 0 auto;
+    transition: transform .08s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+.post-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(16, 24, 40, .08), 0 4px 10px rgba(16, 24, 40, .06);
+    border-color: #e9ecf2;
 }
 
 .post-card__media {
     width: 100%;
-    aspect-ratio: 16 / 9;
-    background: #0e172a;
+    aspect-ratio: 16/9;
+    background: #f1f2f5;
     overflow: hidden;
 }
 
@@ -81,12 +91,12 @@ h1 {
     display: block;
 }
 
-.post-card__body {
-    padding: 14px 16px 16px;
-}
-
 .post-card__media:empty {
     display: none;
+}
+
+.post-card__body {
+    padding: 14px 16px 16px;
 }
 
 .post-card__title {
@@ -103,48 +113,214 @@ h1 {
 
 .post-card__content {
     margin: 0 0 12px;
+    color: #374151;
+    font-size: 14px;
 }
 
 .post-card__link {
-    display: inline-block;
-    color: var(--primary);
-    text-decoration: none;
-    border: 1px solid #30528c;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
     border-radius: 10px;
-    padding: 8px 10px;
+    background: #f8fafc;
+    transition: background .15s ease, border-color .15s ease;
 }
 
-.search {
-    display: flex;
-    gap: 8px;
-    width: 100%;
-    max-width: 650px;
-    /* même largeur que ta colonne de posts */
-    margin: 0 auto 16px;
-    /* centrée + espace sous le champ */
+.post-card__link:hover {
+    background: #eef2ff;
+    border-color: #dbe2ff;
 }
+
+
 
 .search input {
+    flex: 2;
+    height: 40px;
+    border: none;
+    outline: none;
+    padding: 0 12px;
+    border-radius: 8px;
+    background: #f9fafb;
+    font-size: 14px;
+    color: #1d232a;
+}
+
+.search input:focus {
+    background: #fff;
+    border: 1px solid #3b5bfd;
+}
+
+.search select {
     flex: 1;
     height: 40px;
-    padding: 0 12px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background: var(--card);
-    color: var(--text);
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #f9fafb;
+    font-size: 14px;
+    color: #1d232a;
+    padding: 0 8px;
 }
 
 .search button {
     height: 40px;
-    padding: 0 12px;
-    border-radius: 10px;
-    border: 1px solid #30528c;
-    background: transparent;
-    color: var(--primary);
+    padding: 0 16px;
+    border: none;
+    border-radius: 8px;
+    background: #3b5bfd;
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.search button:hover {
+    background: #304ae0;
+}
+
+/* Le header global */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    /* logo à gauche, recherche à droite */
+    align-items: center;
+    /* aligné verticalement */
+    padding: 10px 20px;
+    background: #fff;
+    border-bottom: 1px solid #ddd;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Partie gauche (logo + titre) */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    /* espace entre le logo et le titre */
+}
+
+.brand h1 {
+    font-size: 20px;
+    margin: 0;
+    color: #1d232a;
+}
+
+/* Ton SearchBox (déjà existant) */
+
+
+.search input,
+.search select {
+    height: 36px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 0 10px;
+    font-size: 14px;
+}
+
+.search button {
+    height: 36px;
+    padding: 0 14px;
+    background: #ff4500;
+    color: white;
+    border: none;
+    border-radius: 6px;
     cursor: pointer;
 }
 
 .search button:hover {
-    background: #254070;
-    color: white;
+    background: #e03d00;
+}
+
+/* Header : logo à gauche, search qui occupe tout le reste */
+.app-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 20px;
+    background: #fff;
+    border-bottom: 1px solid #ddd;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, .05);
+}
+
+/* Le bloc (logo + titre) ne grandit pas */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 0 0 auto;
+}
+
+.brand h1 {
+    margin: 0;
+    font-size: 20px;
+    color: #1d232a;
+}
+
+/* ✅ Ici on force la barre à prendre TOUT l'espace restant */
+.app-header .search {
+    flex: 1;
+    /* prend toute la place libre */
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    /* overrides pour enlever le style "carte" dans le header */
+    max-width: 720px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+/* L'input s'étire au max; très important: min-width:0 pour éviter les overflows */
+.app-header .search input {
+    flex: 1;
+    min-width: 0;
+    /* ✅ permet de rétrécir correctement si l'espace manque */
+    height: 40px;
+    border: 1px solid #eef0f3;
+    border-radius: 999px;
+    background: #f3f4f6;
+    padding: 0 14px;
+    font-size: 14px;
+    color: #1d232a;
+}
+
+.app-header .search input:focus {
+    background: #fff;
+    border-color: #3b5bfd;
+}
+
+/* Le select a une largeur raisonnable et ne “pousse” pas l'input */
+.app-header .search select {
+    width: 120px;
+    /* fixe, tu peux ajuster */
+    height: 40px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #f9fafb;
+    padding: 0 8px;
+    font-size: 14px;
+    color: #1d232a;
+    flex: 0;
+}
+
+/* Bouton */
+.app-header .search button {
+    height: 40px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 8px;
+    background: #ff4500;
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background .2s ease;
+}
+
+.app-header .search button:hover {
+    background: #e03d00;
 }

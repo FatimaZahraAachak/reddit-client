@@ -324,3 +324,118 @@ a {
 .app-header .search button:hover {
     background: #e03d00;
 }
+/* ===== Overlay (fond sombre plein écran) ===== */
+.react-responsive-modal-overlay {
+    background: rgba(0, 0, 0, 0.45) !important;
+    backdrop-filter: blur(2px);
+}
+
+/* ===== Boîte du modal ===== */
+.react-responsive-modal-modal {
+    padding: 0 !important;
+    /* on gère l'intérieur nous-même */
+    border-radius: 16px !important;
+    border: 1px solid var(--border) !important;
+    background: var(--surface) !important;
+    color: var(--text) !important;
+    width: min(760px, 96vw) !important;
+    /* largeur confortable et responsive */
+    box-shadow: var(--shadow) !important;
+    overflow: hidden;
+    animation: rrm-fadeUp .15s ease both;
+}
+
+/* Animation d’apparition douce */
+@keyframes rrm-fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ===== Bouton de fermeture (coin haut-droit) ===== */
+.react-responsive-modal-closeButton {
+    top: 10px !important;
+    right: 10px !important;
+}
+
+/* Cache l’icône SVG par défaut et affiche un X propre */
+.react-responsive-modal-closeButton svg {
+    display: none;
+}
+
+.react-responsive-modal-closeButton::after {
+    content: "×";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    line-height: 26px;
+    font-weight: 700;
+    border-radius: 999px;
+    background: #f3f4f6;
+    color: #111;
+}
+
+/* ===== Intérieur : on réutilise ton style de “post-card” ===== */
+/* Un léger padding autour du contenu */
+.react-responsive-modal-modal .post-card {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.react-responsive-modal-modal .post-card__body {
+    padding: 16px;
+}
+
+/* Image plein largeur dans le modal */
+.react-responsive-modal-modal .post-card__media {
+    background: #f1f2f5;
+}
+
+.react-responsive-modal-modal .post-card__media img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+/* Titre/meta/texte : cohérent avec tes cartes */
+.react-responsive-modal-modal .post-card__title {
+    margin-top: 8px;
+    font-size: 20px;
+}
+
+.react-responsive-modal-modal .post-card__meta {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.react-responsive-modal-modal .post-card__content {
+    color: #374151;
+    font-size: 14px;
+}
+
+/* Lien Reddit dans le modal */
+.react-responsive-modal-modal .post-card__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #f8fafc;
+    transition: background .15s ease, border-color .15s ease;
+}
+
+.react-responsive-modal-modal .post-card__link:hover {
+    background: #eef2ff;
+    border-color: #dbe2ff;
+}

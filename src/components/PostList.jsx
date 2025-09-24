@@ -1,5 +1,6 @@
 import React from "react";
 import PostCard from "./PostCard";
+import PostModal from "./PostModal";
 
 export default function PostList({ posts }) {
     if (!Array.isArray(posts) || posts.length === 0) {

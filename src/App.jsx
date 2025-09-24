@@ -3,6 +3,7 @@ import './App.css'
 import Post from './features/posts/post'
 import SearchBox from './components/SearchBox'
 import { FaReddit } from "react-icons/fa"
+
 function App() {
 
 
@@ -19,9 +20,10 @@ function App() {
         {/* Barre de recherche */}
         <SearchBox />
       </header>
-
+      
       {/* CONTENU PRINCIPAL */}
       <main className="container">
+       
         <Post />
       </main>
     </div>

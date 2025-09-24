@@ -1,4 +1,5 @@
 import React from "react";
+import PostModal from "./PostModal";
 export default function ({ post }) {
     return (
         <article className="post-card">
@@ -13,6 +14,7 @@ export default function ({ post }) {
                 {post.content && <p className="post-card__content">{post.content}</p>}
                 {post.permalink && <a className="post-card__link" href={`https://reddit.com${post.permalink}`} target="_blank" rel="noreferrer">Ouvrir sur Reddit</a>}
             </div>
+             <PostModal/>
         </article>
     );
 

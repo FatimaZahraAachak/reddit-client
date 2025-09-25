@@ -1,5 +1,5 @@
-import { useDispatch} from "react-redux";
-import { useState } from "react";
+import { useDispatch } from "react-redux";
+import { useState ,useEffect} from "react";
 import { searchPosts } from "../features/posts/postsSlice";
 
 const CATEGORIES = ["all", "news", "funny", "pics", "technology"];
@@ -8,6 +8,15 @@ export default function SearchBox() {
     const dispatch = useDispatch();
     const [inputValue, setInputValue] = useState("");
     const [category, setCategory] = useState("all");
+
+    // === AJOUT : pré-remplir l'input + le select depuis l'URL au montage ===
+    useEffect(() => {
+        const currentUrl = new URL(window.location);
+        const searchFromUrl = currentUrl.searchParams.get("search");
+        // si l'URL contient des valeurs, on pré-remplit les states locaux
+        setInputValue(searchFromUrl);
+    }, []); // <- s'exécute une seule fois au montage
+
 
     function handleChange(e) {
         setInputValue(e.target.value);
@@ -21,7 +30,11 @@ export default function SearchBox() {
         const q = inputValue.trim();
         if (!q) return;
         dispatch(searchPosts({ searchTerm: inputValue, category }))
+        const currentUrl = new URL(window.location);
+        currentUrl.searchParams.set("search", inputValue);
+        window.history.pushState({}, "", currentUrl);
     }
+
     return (
         <form className="search" onSubmit={onSubmit}>
             <input

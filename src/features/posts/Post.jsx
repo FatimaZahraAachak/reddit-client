@@ -9,6 +9,7 @@ import {
     selectPosts,
     selectLoadingSearchPosts,
     selectFailedSearchPosts,
+    searchPosts,
 } from "./postsSlice";
 
 export default function Post() {
@@ -20,7 +21,25 @@ export default function Post() {
     const failedSrch = useSelector(selectFailedSearchPosts);
 
     useEffect(() => {
-        dispatch(loadPosts());
+        function syncFromUrl() {
+            const currentUrl = new URL(window.location);
+            const searchQuery = currentUrl.searchParams.get("search");
+            if (searchQuery) {
+                // si on a un param "search", on lance la recherche correspondante
+                dispatch(searchPosts({ searchTerm: searchQuery }));
+            } else {
+                // sinon on charge le feed "best"
+                dispatch(loadPosts());
+            }
+
+        }
+        // 1) exécute une fois au montage (page chargée directement avec ?search=...)
+        syncFromUrl();
+
+        // 2) écoute popstate pour back/forward
+        window.addEventListener("popstate", syncFromUrl);
+        return () => window.removeEventListener("popstate", syncFromUrl);
+
     }, [dispatch])
 
     if (isLoading) return <p>chargement...</p>
@@ -49,9 +68,4 @@ export default function Post() {
 
         </div>
     )
-
-
-
-
-
 }

@@ -1,32 +1,17 @@
 import React from 'react'
 import './App.css'
-import Post from './features/posts/post'
-import SearchBox from './components/SearchBox'
-import { FaReddit } from "react-icons/fa"
+import { BrowserRouter, Routes, Route } from "react-router";
+import LoginPage from './pages/LoginPage';
+import PostsPage from './pages/PostsPage';
 
 function App() {
-
-
   return (
-    <div>
-      {/* HEADER */}
-      <header className="app-header">
-        {/* Logo + titre */}
-        <div className="brand">
-          <FaReddit size={32} color="#ff4500" />
-          <h1>Reddit Minimal</h1>
-        </div>
-
-        {/* Barre de recherche */}
-        <SearchBox />
-      </header>
-      
-      {/* CONTENU PRINCIPAL */}
-      <main className="container">
-       
-        <Post />
-      </main>
-    </div>
+    <BrowserRouter>
+    <Routes>
+      <Route path="/" element={<LoginPage />} />
+      <Route path="/posts" element={<PostsPage />} />
+    </Routes>
+  </BrowserRouter>
   )
 }
 

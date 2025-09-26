@@ -39,7 +39,6 @@ export default function Post() {
         // 2) écoute popstate pour back/forward
         window.addEventListener("popstate", syncFromUrl);
         return () => window.removeEventListener("popstate", syncFromUrl);
-
     }, [dispatch])
 
     if (isLoading) return <p>chargement...</p>

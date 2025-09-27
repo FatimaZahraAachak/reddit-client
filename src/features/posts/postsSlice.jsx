@@ -1,5 +1,7 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 
+
+
 function getImageUrlFromRedditData(data) {
     // 1) si thumbnail est une vraie URL -> on la prend
     if (typeof data.thumbnail === "string" && data.thumbnail.startsWith("http")) {
@@ -34,10 +36,10 @@ function transformPost(json) {
     return posts.filter(p => p.id && p.title);
 }
 
-const token = "eyJhbGciOiJSUzI1NiIsImtpZCI6IlNIQTI1NjpzS3dsMnlsV0VtMjVmcXhwTU40cWY4MXE2OWFFdWFyMnpLMUdhVGxjdWNZIiwidHlwIjoiSldUIn0.eyJzdWIiOiJsb2lkIiwiZXhwIjoxNzU4ODczNDAxLjI4NTk4NywiaWF0IjoxNzU4Nzg3MDAxLjI4NTk4NywianRpIjoidmhWd2lJbXlDMURINHFDY1dfV2ZuN21xNE95WFZBIiwiY2lkIjoiY3VvM1RmWF9Na2Q5RDJhNlFPZEZEZyIsImxpZCI6InQyXzF5aW91eGNnZWkiLCJsY2EiOjE3NTg3ODcwMDEyNzIsInNjcCI6ImVKeUtWdEpTaWdVRUFBRF9fd056QVNjIiwiZmxvIjo2fQ.KNEdArmMeN-68MYrh7OWh798RwjH1G1x8ZSo3o6ZbBEO7TCjZyjX-aeQu1c1vHIh5OVNS2lDPZezzo8M55gXAKmrXn4awqRLLofC0mM-43WXIU0s6-ZiOwHFQ-OeVOqVT-zTwgdj4A3o-MTIvtvclTbF6hMLoBMRD-Bd48GfFQBvjX1u8RDeoyJPtkMBkVY_KQWrIBBMzZcBqxivX9tIN1itTgEcOXIt0l_MPrikdQ3_KmyZ-qVCQJP9LbreRTrv4An8FIH0zKBgS3gjDOQigIH9WIeSGiLCTamXxl1wl-bqkJnUYg9JJaYozi0xgNi_Y9Pb-h5pUJnt3vyc1E7ttQ";
+
 export const loadPosts = createAsyncThunk(
     'posts/loadPosts',
-    async () => {
+    async (token) => {
         const response = await fetch('https://oauth.reddit.com/best?count=3', {
             headers: {
                 "Authorization": `bearer ${token}`,
@@ -55,7 +57,7 @@ export const loadPosts = createAsyncThunk(
 
 export const searchPosts = createAsyncThunk(
     'posts/searchPosts',
-    async ({ searchTerm, category }) => {
+    async ({ searchTerm, category, token }) => {
         const q = encodeURIComponent(searchTerm.trim());
         const response = await fetch(`https://oauth.reddit.com/search?q=${q}`, {
             headers: {

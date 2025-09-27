@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import PostList from "../../components/PostList";
+import { selectToken } from "./loginSlice";
 
 import {
     loadPosts,
@@ -19,17 +20,17 @@ export default function Post() {
     const posts = useSelector(selectPosts);
     const loadingSrch = useSelector(selectLoadingSearchPosts);
     const failedSrch = useSelector(selectFailedSearchPosts);
-
+    const token = useSelector(selectToken);
     useEffect(() => {
         function syncFromUrl() {
             const currentUrl = new URL(window.location);
             const searchQuery = currentUrl.searchParams.get("search");
             if (searchQuery) {
                 // si on a un param "search", on lance la recherche correspondante
-                dispatch(searchPosts({ searchTerm: searchQuery }));
+                dispatch(searchPosts({ searchTerm: searchQuery,token }));
             } else {
                 // sinon on charge le feed "best"
-                dispatch(loadPosts());
+                dispatch(loadPosts(token));
             }
 
         }
@@ -47,7 +48,7 @@ export default function Post() {
         return (
             <div style={{ background: "#fee", padding: 12, borderRadius: 8 }}>
                 <p>❌ Impossible de charger les posts.</p>
-                <button onClick={() => dispatch(loadPosts())}>Réessayer</button>
+                <button onClick={() => dispatch(loadPosts(token))}>Réessayer</button>
             </div>
         );
     }

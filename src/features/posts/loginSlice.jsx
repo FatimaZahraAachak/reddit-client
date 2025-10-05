@@ -2,30 +2,41 @@ import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 
 export const generatToken = createAsyncThunk(
     'login/userLogin',
-    async () => {
-    
-        const response = await fetch('https://oauth.reddit.com/best?count=3', {
-            headers: {
-                "Authorization": `bearer ${token}`,
-                "User-Agent": "reddit-client-tuto/1.0"
+    async (code) => {
+        try {
+            const response = await fetch("http://localhost:3000/exchange-reddit-code", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    code
+                })
+            });
+            if (!response.ok) {
+                throw new Error("Erreur API Reddit");
             }
-        });
-        if (!response.ok) {
-            throw new Error("Erreur API Reddit");
+            const json = await response.json();
+            const token = json.access_token;
+            localStorage.setItem("token", token);
+            return token;
+        } catch (error) {
+            console.error(error);
         }
-        const json = await response.json();
-        return transformPost(json);
 
     }
 )
 
 
 
+
+
 export const loginSlice = createSlice({
     name: "login",
     initialState: {
-        token:null,
+        token: null,
+        
     },
-    
+
 })
 export const selectToken = (state) => state.login.token;
+
+export default loginSlice.reducer;

@@ -1,7 +1,8 @@
 import SearchBox from "../components/SearchBox"
 import { FaReddit } from "react-icons/fa"
 import Post from "../features/posts/post"
-export default function  PostsPage(){
+export default function PostsPage() {
+    
     return (
         <div>
             <header className="app-header">

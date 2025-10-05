@@ -39,7 +39,8 @@ function transformPost(json) {
 
 export const loadPosts = createAsyncThunk(
     'posts/loadPosts',
-    async (token) => {
+    async () => {
+        const token = localStorage.getItem("token");
         const response = await fetch('https://oauth.reddit.com/best?count=3', {
             headers: {
                 "Authorization": `bearer ${token}`,
@@ -57,8 +58,9 @@ export const loadPosts = createAsyncThunk(
 
 export const searchPosts = createAsyncThunk(
     'posts/searchPosts',
-    async ({ searchTerm, category, token }) => {
+    async ({ searchTerm }) => {
         const q = encodeURIComponent(searchTerm.trim());
+        const token = localStorage.getItem("token");
         const response = await fetch(`https://oauth.reddit.com/search?q=${q}`, {
             headers: {
                 "Authorization": `bearer ${token}`,

@@ -32,11 +32,33 @@ export const generatToken = createAsyncThunk(
 export const loginSlice = createSlice({
     name: "login",
     initialState: {
-        token: null,
-        
+        isLoadingToken: false,
+        failedToLoadToken: false,
+        tokenLoadedSuccessfully: false
     },
+    extraReducers: (builder) => {
+        builder
+            .addCase(generatToken.pending, (state) => {
+                state.isLoadingToken = true
+                state.failedToLoadToken = false
+                state.tokenLoadedSuccessfully = false
+            })
+            .addCase(generatToken.rejected, (state) => {
+                state.isLoadingToken = false
+                state.failedToLoadToken = true
+                state.tokenLoadedSuccessfully = false
+            })
+            .addCase(generatToken.fulfilled, (state) => {
+                state.isLoadingToken = false
+                state.failedToLoadToken = false
+                state.tokenLoadedSuccessfully = true
 
+            })
+    }
 })
-export const selectToken = (state) => state.login.token;
+
+export const selectIsLoadingToken = (state) => state.login.isLoadingToken;
+export const selectFailedToLoadToken = (state) => state.login.failedToLoadToken;
+export const selectTokenLoadedSuccessfully = (state) => state.login.tokenLoadedSuccessfully;
 
 export default loginSlice.reducer;

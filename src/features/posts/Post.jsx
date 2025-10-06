@@ -63,7 +63,6 @@ export default function Post() {
     console.log('posts from redux:', posts);
     return (
         <div>
-
             <PostList posts={posts} />
 
         </div>
